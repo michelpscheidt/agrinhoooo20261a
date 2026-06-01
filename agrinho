@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrinho 2026 | Futuro Sustentável</title>
+    
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://googleapis.com" rel="stylesheet">
+    <link rel="stylesheet" href="https://cloudflare.com">
+
+    <style>
+        /* Variáveis de Design Moderno */
+        :root {
+            --bg-body: #f4f7f6;
+            --bg-navbar: rgba(255, 255, 255, 0.8);
+            --card-bg: #ffffff;
+            --text-title: #0f2d1e;
+            --text-body: #475569;
+            --primary: #10b981;
+            --primary-deep: #065f46;
+            --accent: #34d399;
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05), 0 10px 10px -5px rgba(0,0,0,0.04);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #0b1310;
+            --bg-navbar: rgba(11, 19, 16, 0.8);
+            --card-bg: #13221c;
+            --text-title: #f8fafc;
+            --text-body: #94a3b8;
+            --primary: #10b981;
+            --primary-deep: #34d399;
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.3);
+        }
+
+        /* Reset e Configurações Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            transition: background 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s;
+        }
+
+        html { scroll-behavior: smooth; }
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-body);
+            overflow-x: hidden;
+        }
+
+        /* Navbar Fluida com Desfoque de Vidro */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: var(--bg-navbar);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.3rem;
+            color: var(--primary-deep);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .theme-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            color: var(--text-title);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+        }
+
+        /* Hero Section Premium */
+        .hero {
+            background: linear-gradient(135deg, #064e3b 0%, #022c22 100%);
+            color: white;
+            padding: 160px 20px 100px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: var(--bg-body);
+            clip-path: polygon(0 100%, 100% 100%, 100% 0);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #ffffff, #a7f3d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            max-width: 650px;
+            margin: 0 auto 40px;
+            color: #d1fae5;
+            font-weight: 400;
+        }
+
+        /* Grid de Contagem Regressiva Interativa */
+        .timer-grid {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .timer-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            padding: 12px;
+            border-radius: 16px;
+            min-width: 85px;
+        }
+
+        .timer-box slot {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #34d399;
+        }
+
+        .timer-box label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.7;
+        }
+
+        /* Container de Conteúdo */
+        .main-container {
+            max-width: 1140px;
+            margin: 40px auto;
+            padding: 0 24px;
+        }
+
+        /* Seções e Efeito de Surgimento */
+        .section-card {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            padding: 45px;
+            border-radius: 24px;
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .section-card.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-title);
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-desc {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        /* Cards Incríveis com Efeito Hover 3D */
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .feature-card {
+            background: var(--bg-body);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(16,185,129,0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+
+        .feature-card:hover::before { opacity: 1; }
+
+        .feature-icon {
+            width: 55px;
+            height: 55px;
+            background: var(--primary);
+            color: white;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(16,185,129,0.2);
+        }
+
+        /* Sistema de Abas / Quiz Interativo */
+        .quiz-box {
+            background: var(--bg-body);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .quiz-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--text-body);
+            padding: 14px 20px;
+            border-radius: 12px;
+            text-align: left;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .quiz-btn:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .quiz-feedback {
+            margin-top: 20px;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* Botão Principal Estilo Pilha */
+        .cta-wrapper {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-deep) 100%);
+            color: white;
+            text-decoration: none;
+            padding: 18px 45px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.3);
+        }
+
+        .action-btn:hover {
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background: #022c22;
+            color: #94a3b8;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.95rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsividade Avançada */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.4rem; }
+            .section-card { padding: 25px; }
+            .navbar { padding: 15px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-leaf"></i> Agrinho '26
